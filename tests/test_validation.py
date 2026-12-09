@@ -5,8 +5,8 @@ import importlib.util,json,shutil,sys,tempfile
 ROOT=Path(__file__).resolve().parent.parent
 fixtures=Path(sys.argv[1]).resolve()
 def load(name):
-    path=ROOT/'skills'/name/'scripts/render.py';sys.path.insert(0,str(path.parent));spec=importlib.util.spec_from_file_location(name,path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);sys.path.pop(0);return module
-th=load('talking-head-reference-editor');tour=load('tour-itinerary-video');passed=[]
+    path=next((ROOT/'skills').glob(f'*/{name}'))/'scripts/render.py';sys.path.insert(0,str(path.parent));spec=importlib.util.spec_from_file_location(name,path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);sys.path.pop(0);return module
+th=load('noi-5-hanta');tour=load('tour-itinerary-video');passed=[]
 def case(label,module,fixture,mutate=None,reject=False):
     with tempfile.TemporaryDirectory(prefix='video-skill-validation-') as temp:
         job=Path(temp);(job/'media').symlink_to(fixtures/fixture/'media',target_is_directory=True);p=json.loads((fixtures/fixture/'edit.json').read_text())

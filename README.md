@@ -1,86 +1,109 @@
-# Bộ skill dựng video — talking-head 4 mẫu, Hanta AI, tour theo lịch trình, quảng cáo tour dọc, đồ hoạ lịch trình, tour theo ngày
+# Bộ skill dựng video: nói trước ống kính và du lịch
 
-Sáu workflow riêng biệt (Remotion và HyperFrames), được đối chiếu với video gốc và đóng gói để cài vào Codex/Claude. Không cần HyperFrames hoặc Remotion Studio chạy ngầm.
+Skill dựng video dọc 9:16 cho Claude/Codex, xếp theo hai nhóm chính. Mỗi mẫu là một skill riêng, cài và gọi riêng được. Ảnh dưới mỗi mẫu lấy từ video đã dựng bằng chính skill đó.
 
-| Video tham chiếu | Skill trong bộ | Kiểu dựng |
-|---|---|---|
-| Video người nói dọc 9:16 | talking-head-editor | 4 mẫu: Chữ Vàng (từ khoá vàng + thẻ đồ hoạ), Nhịp Nhanh (cắt 1–2 giây, chia đôi, thẻ kính), Đồ Hoạ Động (đồ hoạ chuyển động navy-vàng), Phụ Đề Karaoke (từ đang nói đổi màu). Tự chép lời, cắt khoảng lặng (Remotion + HyperFrames) |
-| Hanta ai.mp4 · 47,4 giây · 1080×1920 | talking-head-reference-editor | Người nói, chữ vàng Anton/Montserrat, thẻ, pip, CTA |
-| Cửu Trại Câu V6 · 77 giây · 1920×1080 | tour-itinerary-video | Lời thuyết minh theo ngày, tuyến hành trình, nhãn cảnh, phụ đề, logo, CTA |
-| Nam Ninh 3N2Đ VNE Quảng Trị · 92 giây · 1080×1920 | tour-ad-vertical | Lời thoại AIDA, giọng VieNeu, source TikTok nhiều view sạch chữ, thẻ địa danh, thẻ giá, lịch khởi hành, màn kết chi nhánh |
-| Vietnam 10 ngày · Vietnam Express Tour · 94,5 giây · 1080×1920 | itinerary-overlay-video | Giữ nguyên source sạch chữ và giọng đọc; thêm hook, thẻ ngày, bản đồ Việt Nam có đảo và Hoàng Sa/Trường Sa, thanh tiến độ, thẻ dịch vụ, phụ đề không trùng chữ trên khung, màn kết (HyperFrames) |
-| Kiệu Tử Sơn 4N4Đ · VNExpress Tour · 55 giây · 1080×1920 | tour-itinerary-daily | Giọng VieNeu Đoan Trang, source TikTok sạch chữ, thẻ ngày, bản đồ mini, thanh tiến độ, "Tour đã gồm" tick theo lời đọc, màn kết giá. 3 mẫu giao diện: Gốc (vàng-navy), Nhịp TikTok (phụ đề karaoke), Kính mờ hiện đại (HyperFrames) |
+**[Tải toàn bộ (ZIP)](https://github.com/tranhung91nd/video-editing-skills/releases/download/v1.5.0/video-editing-skills-v1.5.0.zip)** · [Tất cả bản tải](https://github.com/tranhung91nd/video-editing-skills/releases)
 
-Skill Hanta bắt nguồn từ `talking-head-editor` của Claude; bản này thống nhất template đúng với Hanta và bỏ template League Gothic cũ. Tour V6 trước đây là dự án Remotion viết riêng, nay đã được tham số hóa thành skill mới. Xem [kiểm toán và kiểm thử](docs/AUDIT.md).
+```text
+skills/
+  1-video-noi-truoc-ong-kinh/   noi-1-chu-vang · noi-2-nhip-nhanh · noi-3-do-hoa-dong · noi-4-phu-de-karaoke · noi-5-hanta
+  2-video-du-lich/              du-lich-1-vang-navy · du-lich-2-nhip-tiktok · du-lich-3-kinh-mo
+  3-du-lich-khac/               tour-itinerary-video · tour-ad-vertical · itinerary-overlay-video
+```
 
-## Cài vào Codex
+## 1. Video nói trước ống kính
 
-Repo công khai: bất kỳ ai có link đều có thể xem và tải, không cần đăng nhập GitHub.
+Gửi video quay mình nói. Skill tự chép lời bằng Whisper, cắt khoảng lặng, rồi thêm chữ, phụ đề, đồ hoạ và cảnh chèn bám theo lời nói.
 
-**[Tải cả sáu skill và bộ cài ZIP](https://github.com/tranhung91nd/video-editing-skills/releases/download/v1.4.0/video-editing-skills-v1.4.0.zip)** · [Tất cả bản tải](https://github.com/tranhung91nd/video-editing-skills/releases)
+### Mẫu 1 · Chữ Vàng — `noi-1-chu-vang`
+![Mẫu 1 Chữ Vàng](docs/images/noi-1-chu-vang.jpg)
+Hợp video chuyên gia, bán khoá học hoặc dịch vụ. Dựng bằng Remotion.
 
-Cách dùng ZIP: giải nén, mở Terminal tại thư mục vừa giải nén (nơi có README.md), rồi chạy:
+### Mẫu 2 · Nhịp Nhanh — `noi-2-nhip-nhanh`
+![Mẫu 2 Nhịp Nhanh](docs/images/noi-2-nhip-nhanh.jpg)
+Hợp reel quảng cáo cần giữ người xem tới cuối. Dựng bằng HyperFrames.
+
+### Mẫu 3 · Đồ Hoạ Động — `noi-3-do-hoa-dong`
+![Mẫu 3 Đồ Hoạ Động](docs/images/noi-3-do-hoa-dong.jpg)
+Hợp giải thích khái niệm, so sánh, video thương hiệu chỉn chu. Dựng bằng HyperFrames.
+
+### Mẫu 4 · Phụ Đề Karaoke — `noi-4-phu-de-karaoke`
+![Mẫu 4 Phụ Đề Karaoke](docs/images/noi-4-phu-de-karaoke.jpg)
+Nhẹ và nhanh nhất. Hợp video dài, phỏng vấn, podcast cắt ngắn. Dựng bằng Remotion.
+
+### Mẫu 5 · Hanta — `noi-5-hanta`
+![Mẫu 5 Hanta](docs/images/noi-5-hanta.jpg)
+Dựng đúng bố cục và chuyển động của video Hanta AI. Dựng bằng Remotion.
+
+## 2. Video du lịch
+
+Gửi lịch trình hoặc poster tour. Skill viết lời đọc, lồng giọng VieNeu, tìm source TikTok sạch chữ, rồi dựng video dọc khoảng 55 giây: thẻ ngày, bản đồ mini, thanh tiến độ, khung "Tour đã gồm", phụ đề và màn kết giá. Ba mẫu dùng chung một `job.json`, chỉ khác hình thức. Dựng bằng HyperFrames.
+
+### Mẫu 1 · Vàng Navy — `du-lich-1-vang-navy`
+![Mẫu 1 Vàng Navy](docs/images/du-lich-1-vang-navy.jpg)
+
+### Mẫu 2 · Nhịp TikTok — `du-lich-2-nhip-tiktok`
+![Mẫu 2 Nhịp TikTok](docs/images/du-lich-2-nhip-tiktok.jpg)
+
+### Mẫu 3 · Kính Mờ — `du-lich-3-kinh-mo`
+![Mẫu 3 Kính Mờ](docs/images/du-lich-3-kinh-mo.jpg)
+
+## 3. Du lịch khác
+
+| Skill | Dùng khi |
+|---|---|
+| `tour-itinerary-video` | Video ngang 16:9 giới thiệu tour theo lịch trình (mẫu Cửu Trại Câu V6, Remotion) |
+| `tour-ad-vertical` | Quảng cáo tour dọc theo công thức AIDA, giọng VieNeu, thẻ giá, lịch khởi hành (mẫu Nam Ninh 3N2Đ, Remotion) |
+| `itinerary-overlay-video` | Đã có video sạch chữ kèm giọng đọc, chỉ cần chèn đồ hoạ lịch trình (mẫu Vietnam 10 ngày, HyperFrames) |
+
+## Cài đặt
+
+Giải nén ZIP, mở Terminal tại thư mục vừa giải nén (nơi có README.md), rồi chạy:
 
 ```bash
 python3 scripts/validate_package.py
-python3 scripts/install.py --target codex
+python3 scripts/install.py --target claude
 ```
 
-Hoặc nếu đã có Git:
+Hoặc dùng Git:
 
 ```bash
 git clone https://github.com/tranhung91nd/video-editing-skills.git
 cd video-editing-skills
-python3 scripts/validate_package.py
-python3 scripts/install.py --target codex
+python3 scripts/install.py --target claude
 ```
 
-Đã có bản cũ thì thêm `--replace`; script sao lưu trước khi thay. Dùng `--target claude` hoặc `--target agents` để cài vào môi trường tương ứng. Có thể chọn `--skill tour-itinerary-video` thay vì cài tất cả. Nếu skill chưa xuất hiện trong danh sách, tải lại phiên làm việc.
+- Chỉ cài một nhóm: `--skill 1-video-noi-truoc-ong-kinh` (hoặc `2-video-du-lich`, `3-du-lich-khac`).
+- Chỉ cài một mẫu: `--skill noi-2-nhip-nhanh`.
+- Dùng `--target codex` hoặc `--target agents` cho môi trường khác.
+- Đã có bản cũ thì thêm `--replace`; script sao lưu trước khi thay.
+
+Sau khi cài, chạy `setup.sh` của từng skill một lần, ví dụ `bash ~/.claude/skills/noi-2-nhip-nhanh/scripts/setup.sh`, rồi `doctor.sh` để kiểm tra. Skill trong nhóm 1 và 2 cần Mac chip Apple (mlx-whisper; nhóm du lịch thêm giọng VieNeu), Node.js 20+ và FFmpeg.
+
+Gọi skill bằng câu như:
 
 ```text
-Dùng $talking-head-editor dựng video nói trước máy quay của tôi theo mẫu Nhịp Nhanh.
-Dùng $talking-head-reference-editor dựng video nói của tôi theo mẫu Hanta AI.
-Dùng $tour-itinerary-video dựng video ngang giới thiệu tour theo lịch trình này.
-Dùng $tour-ad-vertical viết lời thoại AIDA và dựng video dọc 9:16 cho tour này.
-Dùng $itinerary-overlay-video chèn đồ hoạ lịch trình lên video sạch chữ này cho khách nước ngoài.
-Dùng $tour-itinerary-daily dựng video tour dọc theo lịch trình này, mẫu Nhịp TikTok.
+Dùng $noi-2-nhip-nhanh dựng video nói trước máy quay của tôi.
+Dùng $du-lich-2-nhip-tiktok dựng video tour dọc theo lịch trình này.
 ```
 
-Cập nhật từ repository rồi cài lại:
+Cập nhật: `git pull --ff-only` rồi `python3 scripts/install.py --target claude --replace`.
 
-```bash
-git pull --ff-only
-python3 scripts/install.py --target codex --replace
-```
+**Đổi tên từ bản 1.4.0:** `talking-head-editor` tách thành `noi-1` tới `noi-4`; `talking-head-reference-editor` đổi thành `noi-5-hanta`; `tour-itinerary-daily` tách thành `du-lich-1` tới `du-lich-3`. Bản cài cũ trên máy vẫn chạy, nhưng không được cập nhật nữa.
 
-## Runtime
+## Không có trong gói
 
-`talking-head-editor` cần Mac chip Apple (mlx-whisper) và cài một lần bằng `bash ~/.claude/skills/talking-head-editor/scripts/setup.sh` (cài Remotion qua npm ci, HyperFrames, rồi chép GSAP vào `assets/vendor`). Xem [nguồn các mẫu](skills/talking-head-editor/references/nguon-mau.md).
-
-Riêng `tour-ad-vertical` cần Mac chip Apple (giọng VieNeu, chấm bằng mlx-whisper) và cài một lần bằng `bash ~/.claude/skills/tour-ad-vertical/scripts/setup.sh`. Xem [hướng dẫn cài](skills/tour-ad-vertical/references/install.md).
-
-`itinerary-overlay-video` cũng cần Mac chip Apple (mlx-whisper lấy mốc thời gian từng từ) và cài một lần bằng `bash ~/.claude/skills/itinerary-overlay-video/scripts/setup.sh`. Render bằng HyperFrames CLI ghim bản `hyperframes@0.8.181` (gọi qua `npx`, không cần cài trước). Xem [hướng dẫn skill](skills/itinerary-overlay-video/SKILL.md).
-
-`tour-itinerary-daily` cần Mac chip Apple (giọng VieNeu, mlx-whisper) và cài một lần bằng `bash ~/.claude/skills/tour-itinerary-daily/scripts/setup.sh`. Chọn mẫu giao diện bằng `bash scripts/use_theme.sh <job> goc|nhip-tiktok|kinh-mo`. Nhạc nền không kèm trong gói. Xem [hướng dẫn cài](skills/tour-itinerary-daily/HUONG-DAN-CAI-DAT.md).
-
-
-Python 3.10+, Node.js 20+, npm, FFmpeg/ffprobe và Chrome/Chromium. Chạy `python3 <skill>/scripts/doctor.py`. Đọc references/runtime.md trong skill. Font OFL đã kèm; dependency Node có lockfile. Mặc định render một luồng, không mở file hay tab xem trước. Các tiến trình con do renderer tạo được đóng khi tác vụ kết thúc.
-
-Ví dụ edit.json nằm trong examples của mỗi skill. Các file video/nhạc/giọng trong ví dụ là **đầu vào riêng cần tự cung cấp**, không nằm trong repo. Không tải dataset clone giọng, model nặng, khóa/API hay video cá nhân lên đây.
+Video người nói, footage TikTok, nhạc nền, file clone giọng, mô hình TTS/Whisper, khoá API. Các file đó là đầu vào tự cung cấp hoặc do `setup.sh` tải về. Ảnh trong `docs/images/` chỉ để xem trước, không nằm trong skill.
 
 ## Kiểm thử kỹ thuật
 
 ```bash
 python3 -m pip install -r tests/requirements.txt
 python3 tests/make_fixtures.py /tmp/video-skills-test
-python3 skills/talking-head-reference-editor/scripts/render.py /tmp/video-skills-test/hanta-smoke --setup-only
-python3 skills/talking-head-reference-editor/scripts/render.py /tmp/video-skills-test/hanta-smoke test.mp4
-python3 skills/tour-itinerary-video/scripts/render.py /tmp/video-skills-test/tour-smoke test.mp4
-python3 skills/talking-head-reference-editor/scripts/qa.py /tmp/video-skills-test/hanta-smoke/out/test.mp4 /tmp/video-skills-test/hanta-smoke/out/qa --expected-frames 288
-python3 skills/tour-itinerary-video/scripts/qa.py /tmp/video-skills-test/tour-smoke/out/test.mp4 /tmp/video-skills-test/tour-smoke/out/qa --expected-frames 300
+python3 skills/1-video-noi-truoc-ong-kinh/noi-5-hanta/scripts/render.py /tmp/video-skills-test/hanta-smoke --setup-only
+python3 skills/1-video-noi-truoc-ong-kinh/noi-5-hanta/scripts/render.py /tmp/video-skills-test/hanta-smoke test.mp4
+python3 skills/3-du-lich-khac/tour-itinerary-video/scripts/render.py /tmp/video-skills-test/tour-smoke test.mp4
 python3 tests/test_validation.py /tmp/video-skills-test
 ```
 
-Các fixture chỉ là màu/pattern/tone tổng hợp, không phải video quảng cáo mẫu. Sau kiểm kỹ thuật vẫn cần kiểm nội dung, vị trí người, nhãn và âm thanh của từng job thực tế. Không tuyên bố đã nghe chỉ từ metadata hoặc ASR.
-
-Đã kiểm trên macOS Apple Silicon; không hứa đã thử Windows/Linux. Mỗi nơi sử dụng tự xác minh quyền tư liệu và điều kiện giấy phép Remotion. [Thành phần bên thứ ba](docs/THIRD_PARTY.md).
+Các fixture chỉ là màu, pattern và tone tổng hợp. Sau kiểm kỹ thuật vẫn cần kiểm nội dung, vị trí người, chữ và âm thanh của từng job thực tế. Đã kiểm trên macOS Apple Silicon; chưa thử Windows/Linux. Mỗi nơi sử dụng tự xác minh quyền tư liệu và điều kiện giấy phép Remotion. Xem [thành phần bên thứ ba](docs/THIRD_PARTY.md) và [kiểm toán](docs/AUDIT.md).
