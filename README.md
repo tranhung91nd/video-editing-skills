@@ -1,9 +1,10 @@
-# Bộ skill dựng video — Hanta AI, tour theo lịch trình, quảng cáo tour dọc, đồ hoạ lịch trình, tour theo ngày
+# Bộ skill dựng video — talking-head 4 mẫu, Hanta AI, tour theo lịch trình, quảng cáo tour dọc, đồ hoạ lịch trình, tour theo ngày
 
-Năm workflow riêng biệt (ba dựng bằng Remotion, hai bằng HyperFrames), được đối chiếu với video gốc và đóng gói để cài vào Codex/Claude. Không cần HyperFrames hoặc Remotion Studio chạy ngầm.
+Sáu workflow riêng biệt (Remotion và HyperFrames), được đối chiếu với video gốc và đóng gói để cài vào Codex/Claude. Không cần HyperFrames hoặc Remotion Studio chạy ngầm.
 
 | Video tham chiếu | Skill trong bộ | Kiểu dựng |
 |---|---|---|
+| Video người nói dọc 9:16 | talking-head-editor | 4 mẫu: Chữ Vàng (từ khoá vàng + thẻ đồ hoạ), Nhịp Nhanh (cắt 1–2 giây, chia đôi, thẻ kính), Đồ Hoạ Động (đồ hoạ chuyển động navy-vàng), Phụ Đề Karaoke (từ đang nói đổi màu). Tự chép lời, cắt khoảng lặng (Remotion + HyperFrames) |
 | Hanta ai.mp4 · 47,4 giây · 1080×1920 | talking-head-reference-editor | Người nói, chữ vàng Anton/Montserrat, thẻ, pip, CTA |
 | Cửu Trại Câu V6 · 77 giây · 1920×1080 | tour-itinerary-video | Lời thuyết minh theo ngày, tuyến hành trình, nhãn cảnh, phụ đề, logo, CTA |
 | Nam Ninh 3N2Đ VNE Quảng Trị · 92 giây · 1080×1920 | tour-ad-vertical | Lời thoại AIDA, giọng VieNeu, source TikTok nhiều view sạch chữ, thẻ địa danh, thẻ giá, lịch khởi hành, màn kết chi nhánh |
@@ -16,7 +17,7 @@ Skill Hanta bắt nguồn từ `talking-head-editor` của Claude; bản này th
 
 Repo công khai: bất kỳ ai có link đều có thể xem và tải, không cần đăng nhập GitHub.
 
-**[Tải cả năm skill và bộ cài ZIP](https://github.com/tranhung91nd/video-editing-skills/releases/download/v1.3.0/video-editing-skills-v1.3.0.zip)** · [Tất cả bản tải](https://github.com/tranhung91nd/video-editing-skills/releases)
+**[Tải cả sáu skill và bộ cài ZIP](https://github.com/tranhung91nd/video-editing-skills/releases/download/v1.4.0/video-editing-skills-v1.4.0.zip)** · [Tất cả bản tải](https://github.com/tranhung91nd/video-editing-skills/releases)
 
 Cách dùng ZIP: giải nén, mở Terminal tại thư mục vừa giải nén (nơi có README.md), rồi chạy:
 
@@ -37,6 +38,7 @@ python3 scripts/install.py --target codex
 Đã có bản cũ thì thêm `--replace`; script sao lưu trước khi thay. Dùng `--target claude` hoặc `--target agents` để cài vào môi trường tương ứng. Có thể chọn `--skill tour-itinerary-video` thay vì cài tất cả. Nếu skill chưa xuất hiện trong danh sách, tải lại phiên làm việc.
 
 ```text
+Dùng $talking-head-editor dựng video nói trước máy quay của tôi theo mẫu Nhịp Nhanh.
 Dùng $talking-head-reference-editor dựng video nói của tôi theo mẫu Hanta AI.
 Dùng $tour-itinerary-video dựng video ngang giới thiệu tour theo lịch trình này.
 Dùng $tour-ad-vertical viết lời thoại AIDA và dựng video dọc 9:16 cho tour này.
@@ -52,6 +54,8 @@ python3 scripts/install.py --target codex --replace
 ```
 
 ## Runtime
+
+`talking-head-editor` cần Mac chip Apple (mlx-whisper) và cài một lần bằng `bash ~/.claude/skills/talking-head-editor/scripts/setup.sh` (cài Remotion qua npm ci, HyperFrames, rồi chép GSAP vào `assets/vendor`). Xem [nguồn các mẫu](skills/talking-head-editor/references/nguon-mau.md).
 
 Riêng `tour-ad-vertical` cần Mac chip Apple (giọng VieNeu, chấm bằng mlx-whisper) và cài một lần bằng `bash ~/.claude/skills/tour-ad-vertical/scripts/setup.sh`. Xem [hướng dẫn cài](skills/tour-ad-vertical/references/install.md).
 
