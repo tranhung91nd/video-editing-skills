@@ -8,7 +8,12 @@ for d in sorted((r/'skills').iterdir()):
     md=(d/'SKILL.md').read_text();m=re.search(r'^name: (.+)$',md,re.M)
     if not md.startswith('---\n') or not m or m[1]!=d.name:errors.append(f'{d.name}: invalid name/frontmatter')
     tpl='assets/hyperframes' if (d/'assets/hyperframes').is_dir() else 'assets/remotion' if (d/'assets/remotion').is_dir() else 'assets/template'
-    if tpl=='assets/hyperframes':req=['agents/openai.yaml',tpl+'/package.json',tpl+'/template.tpl',tpl+'/hyperframes.json','scripts/setup.sh','scripts/doctor.sh','scripts/new_job.sh','scripts/build.py','scripts/render.sh']
+    if tpl=='assets/hyperframes':
+        req=['agents/openai.yaml',tpl+'/package.json',tpl+'/hyperframes.json','scripts/setup.sh','scripts/doctor.sh','scripts/new_job.sh','scripts/render.sh']
+        if not any((d/f).is_file() for f in [tpl+'/template.tpl',tpl+'/src/template.tpl']):errors.append(f'{d.name}: missing template.tpl')
+        if not any((d/f).is_file() for f in ['scripts/build.py','scripts/build_html.py']):errors.append(f'{d.name}: missing build script')
+        for t in sorted(x for x in (d/'themes').glob('*') if x.is_dir()):
+            req+=[f'themes/{t.name}/theme.css',f'themes/{t.name}/theme.json',f'themes/{t.name}/fonts/OFL.txt']
     else:req=['agents/openai.yaml',tpl+'/package.json',tpl+'/package-lock.json',tpl+'/src/index.tsx']
     if tpl=='assets/remotion':req+=['scripts/setup.sh','scripts/doctor.sh','scripts/new_job.sh']
     elif tpl=='assets/template':req+=['scripts/render.py','scripts/runtime.py','scripts/qa.py','scripts/doctor.py']

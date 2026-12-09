@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video tour lịch trình theo ngày (3 mẫu)"
+  short_description: "Video dọc 9:16 bán tour: thẻ ngày, bản đồ mini, thanh tiến độ, Tour đã gồm, phụ đề; 3 mẫu Gốc / Nhịp TikTok / Kính mờ"
+  default_prompt: "Dùng $tour-itinerary-daily dựng video tour dọc theo lịch trình này, mẫu Nhịp TikTok."
