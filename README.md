@@ -2,7 +2,7 @@
 
 Skill dựng video dọc 9:16 cho Claude/Codex, xếp theo hai nhóm chính. Mỗi mẫu là một skill riêng, cài và gọi riêng được. Ảnh dưới mỗi mẫu lấy từ video đã dựng bằng chính skill đó.
 
-**[Tải toàn bộ (ZIP)](https://github.com/tranhung91nd/video-editing-skills/releases/download/v1.5.0/video-editing-skills-v1.5.0.zip)** · [Tất cả bản tải](https://github.com/tranhung91nd/video-editing-skills/releases)
+**[Tải toàn bộ (ZIP)](https://github.com/tranhung91nd/video-editing-skills/releases/download/v1.6.0/video-editing-skills-v1.6.0.zip)** · [Tất cả bản tải](https://github.com/tranhung91nd/video-editing-skills/releases)
 
 ```text
 skills/
