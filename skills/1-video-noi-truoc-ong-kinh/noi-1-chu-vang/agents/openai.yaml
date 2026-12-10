@@ -1,4 +1,0 @@
-interface:
-  display_name: "Mẫu 1 · Chữ Vàng (nói trước ống kính)"
-  short_description: "dựng video người nói trước máy quay dọc 9:16 với từ khoá vàng to có quầng sáng, phụ đề gõ chữ, thẻ danh sách/so sánh/bằng chứng toàn màn hình và cảnh chèn nổi phía trên đầu"
-  default_prompt: "Dùng $noi-1-chu-vang dựng video nói trước máy quay của tôi."
