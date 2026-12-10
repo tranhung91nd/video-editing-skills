@@ -6,7 +6,7 @@ Skill dựng video dọc 9:16 cho Claude/Codex, xếp theo hai nhóm chính. M�
 
 ```text
 skills/
-  1-video-noi-truoc-ong-kinh/   noi-1-chu-vang · noi-2-nhip-nhanh · noi-3-do-hoa-dong · noi-4-phu-de-karaoke · noi-5-hanta
+  1-video-noi-truoc-ong-kinh/   noi-1-studio-trang-do · noi-2-nhip-nhanh · noi-3-do-hoa-dong · noi-4-phu-de-karaoke · noi-5-hanta
   2-video-du-lich/              du-lich-1-vang-navy · du-lich-2-nhip-tiktok · du-lich-3-kinh-mo
   3-du-lich-khac/               tour-itinerary-video · tour-ad-vertical · itinerary-overlay-video
 ```
@@ -15,9 +15,9 @@ skills/
 
 Gửi video quay mình nói. Skill tự chép lời bằng Whisper, cắt khoảng lặng, rồi thêm chữ, phụ đề, đồ hoạ và cảnh chèn bám theo lời nói.
 
-### Mẫu 1 · Chữ Vàng — `noi-1-chu-vang`
-![Mẫu 1 Chữ Vàng](docs/images/noi-1-chu-vang.jpg)
-Hợp video chuyên gia, bán khoá học hoặc dịch vụ. Dựng bằng Remotion.
+### Mẫu 1 · Studio Trắng Đỏ — `noi-1-studio-trang-do`
+![Mẫu 1 Studio Trắng Đỏ](docs/images/noi-1-studio-trang-do.jpg)
+Tách người (giữ cả ghế) đặt lên phông studio sáng, xen cảnh văn phòng thật; từ khoá đỏ hiện từng ký tự, thẻ ảnh, nhãn, checklist và tiếng ting theo lời. Hợp video giới thiệu sự kiện, khoá học hoặc dịch vụ. Dựng bằng HyperFrames; `setup.sh` tải mô hình tách người RVM và tách ghế SAM 2.1 (cần Python 3.10+, tách ghế cần Mac Apple Silicon).
 
 ### Mẫu 2 · Nhịp Nhanh — `noi-2-nhip-nhanh`
 ![Mẫu 2 Nhịp Nhanh](docs/images/noi-2-nhip-nhanh.jpg)
@@ -88,6 +88,8 @@ Dùng $du-lich-2-nhip-tiktok dựng video tour dọc theo lịch trình này.
 ```
 
 Cập nhật: `git pull --ff-only` rồi `python3 scripts/install.py --target claude --replace`.
+
+**Bản 1.6.0:** Mẫu 1 Chữ Vàng (`noi-1-chu-vang`) đã gỡ, thay bằng `noi-1-studio-trang-do`. Ai cần mẫu cũ lấy ở bản tải 1.5.0.
 
 **Đổi tên từ bản 1.4.0:** `talking-head-editor` tách thành `noi-1` tới `noi-4`; `talking-head-reference-editor` đổi thành `noi-5-hanta`; `tour-itinerary-daily` tách thành `du-lich-1` tới `du-lich-3`. Bản cài cũ trên máy vẫn chạy, nhưng không được cập nhật nữa.
 
