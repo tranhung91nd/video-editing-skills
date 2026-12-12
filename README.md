@@ -2,11 +2,11 @@
 
 Skill dựng video dọc 9:16 cho Claude/Codex, xếp theo hai nhóm chính. Mỗi mẫu là một skill riêng, cài và gọi riêng được. Ảnh dưới mỗi mẫu lấy từ video đã dựng bằng chính skill đó.
 
-**[Tải toàn bộ (ZIP)](https://github.com/tranhung91nd/video-editing-skills/releases/download/v1.6.0/video-editing-skills-v1.6.0.zip)** · [Tất cả bản tải](https://github.com/tranhung91nd/video-editing-skills/releases)
+**[Tải toàn bộ, gồm Mẫu 6 (ZIP)](https://github.com/tranhung91nd/video-editing-skills/archive/refs/heads/main.zip)** · [Bản 1.6.0](https://github.com/tranhung91nd/video-editing-skills/releases/download/v1.6.0/video-editing-skills-v1.6.0.zip) · [Tất cả bản tải](https://github.com/tranhung91nd/video-editing-skills/releases)
 
 ```text
 skills/
-  1-video-noi-truoc-ong-kinh/   noi-1-studio-trang-do · noi-2-nhip-nhanh · noi-3-do-hoa-dong · noi-4-phu-de-karaoke · noi-5-hanta
+  1-video-noi-truoc-ong-kinh/   noi-1-studio-trang-do · noi-2-nhip-nhanh · noi-3-do-hoa-dong · noi-4-phu-de-karaoke · noi-5-hanta · noi-6-the-vang
   2-video-du-lich/              du-lich-1-vang-navy · du-lich-2-nhip-tiktok · du-lich-3-kinh-mo
   3-du-lich-khac/               tour-itinerary-video · tour-ad-vertical · itinerary-overlay-video
 ```
@@ -34,6 +34,13 @@ Nhẹ và nhanh nhất. Hợp video dài, phỏng vấn, podcast cắt ngắn. D
 ### Mẫu 5 · Hanta — `noi-5-hanta`
 ![Mẫu 5 Hanta](docs/images/noi-5-hanta.jpg)
 Dựng đúng bố cục và chuyển động của video Hanta AI. Dựng bằng Remotion.
+
+### Mẫu 6 · Thẻ Vàng — `noi-6-the-vang`
+![Mẫu 6 Thẻ Vàng với ô tìm kiếm, cửa sổ minh họa, bảng ưu đãi và thẻ thông tin trong video Topas Ecolodge](docs/images/noi-6-the-vang.jpg)
+
+Giữ giọng người nói, nhấn từ khóa bằng phụ đề trắng vàng và đưa từng thẻ thông tin lên theo lời thoại. Cảnh minh họa có thể phủ toàn màn hình hoặc nằm trong khung bo góc trên nền mờ. Hợp video review, giới thiệu dịch vụ và hướng dẫn. Dựng bằng Remotion.
+
+[Xem hướng dẫn Mẫu 6](skills/1-video-noi-truoc-ong-kinh/noi-6-the-vang/SKILL.md) · [Xem kế hoạch dựng Topas Ecolodge](skills/1-video-noi-truoc-ong-kinh/noi-6-the-vang/references/example.json)
 
 ## 2. Video du lịch
 
@@ -80,10 +87,18 @@ python3 scripts/install.py --target claude
 
 Sau khi cài, chạy `setup.sh` của từng skill một lần, ví dụ `bash ~/.claude/skills/noi-2-nhip-nhanh/scripts/setup.sh`, rồi `doctor.sh` để kiểm tra. Skill trong nhóm 1 và 2 cần Mac chip Apple (mlx-whisper; nhóm du lịch thêm giọng VieNeu), Node.js 20+ và FFmpeg.
 
+Để cài riêng **Mẫu 6** cho Codex, chạy từ thư mục gốc của repo. Cài thêm `yt-dlp` nếu cần xếp hạng nguồn TikTok theo lượt xem và lượt thích.
+
+```bash
+python3 scripts/install.py --target codex --skill noi-6-the-vang
+bash ~/.codex/skills/noi-6-the-vang/scripts/setup.sh
+```
+
 Gọi skill bằng câu như:
 
 ```text
 Dùng $noi-2-nhip-nhanh dựng video nói trước máy quay của tôi.
+Dùng $noi-6-the-vang dựng Reel 50 giây, giữ giọng thật và trám B-roll theo lời thoại.
 Dùng $du-lich-2-nhip-tiktok dựng video tour dọc theo lịch trình này.
 ```
 
