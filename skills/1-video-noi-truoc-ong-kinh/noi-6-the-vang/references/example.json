@@ -63,6 +63,14 @@
     ]
   ],
   "bed": true,
+  "sfx": {
+    "auto": true,
+    "volume": 0.9,
+    "cues": [
+      [5.25, "wind", 0.7, 2.35],
+      [41.96, "sparkle", 0.8]
+    ]
+  },
   "shots": [
     [
       1.08,

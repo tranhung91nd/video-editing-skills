@@ -34,7 +34,9 @@ python3 "$D/scripts/rank.py" "$J/work/links.txt" --out "$J/work/tiktok" --top 5
 - Kiểm tra ranking.csv. Bỏ `--top 5` nếu chỉ cần bảng xếp hạng. Điểm trong nhóm là lượt xem mũ 0,55 nhân số tim mũ 0,45. Ô trống nghĩa là thiếu số liệu. Độ liên quan, quyền dùng, hình rõ và chuyển động mượt được ưu tiên trước điểm. Chọn thêm nguồn chính thức nếu phù hợp hơn. Nếu bị chặn, dùng cảnh gốc và thẻ chữ, nêu chỗ thiếu.
 - Xem các đoạn chọn ở tốc độ thật, dò chữ đè, chuyển cảnh, lỗi giật, khung đen, địa danh sai hoặc góc gây hiểu lầm. Đổi cảnh nếu có vấn đề. Lưu các tệp đã chọn trong media/ và ghi URL, tác giả, chỉ số, giây vào cùng mốc trên bản dựng vào out/nguon-va-moc-cat.md. Phân biệt bản thử với bản đủ quyền phát hành.
 
-## 3. Dựng và kiểm tra
+## 3. Phối âm và dựng
+
+Mặc định bật [10 hiệu ứng âm thanh](references/style.md#hiệu-ứng-âm-thanh). Ghi đúng chủ thể trong mô tả từng cảnh để đặt tiếng gió, nước và âm thanh ban đêm theo hình. Kiểm tra các âm báo theo thẻ chữ, tiếng ly chạm và lời mời nhắn tin. Dùng `sfx.cues` để căn thêm theo hành động. Nghe riêng `studio/sfx.wav` rồi kiểm tra bản phối với giọng thật. Hạ âm hoặc bỏ hiệu ứng gây phân tâm. Tắt SFX theo yêu cầu bằng `"sfx": false`, độc lập với nhạc nền.
 
 Viết `$J/edit-plan.json` theo [cấu trúc](references/style.md). Tính lại mốc đầu ra theo số khung sau mỗi lần sửa lời. Chạy lần lượt, kiểm tra bản nhẹ trước khi xuất bản lớn. Script giữ nguyên bản đã xuất nên chọn tên mới khi sửa.
 
@@ -43,6 +45,6 @@ bash "$D/scripts/render.sh" "$J" nhap-v1 0.5
 bash "$D/scripts/render.sh" "$J" reel-v1 1
 ```
 
-Script ghép lời, cân âm, tạo nhạc và tiếng báo cục bộ, sao chép mẫu vào studio/, xuất H.264, giải mã thử và tạo ảnh kiểm tra 2 khung mỗi giây. Nếu cần chỉnh mẫu riêng, sao chép skill vào thư mục làm việc và sửa bản sao trước khi dựng lại. Để xem timeline sau khi chạy, vào studio/ và chạy `node_modules/.bin/remotion studio src/index.tsx`.
+Script ghép lời, cân âm, phối nhạc và hiệu ứng cục bộ, sao chép mẫu vào studio/, xuất H.264, giải mã thử và tạo ảnh kiểm tra 2 khung mỗi giây. Nếu cần chỉnh mẫu riêng, sao chép skill vào thư mục làm việc và sửa bản sao trước khi dựng lại. Để xem timeline sau khi chạy, vào studio/ và chạy `node_modules/.bin/remotion studio src/index.tsx`.
 
 Mở tất cả ảnh kiểm tra. Xem các khung có mặt, chữ, hiệu ứng, cửa sổ và điểm cắt ở cỡ lớn. Nghe toàn bộ lời, kiểm tra đồng bộ môi, độ rõ và âm cuối. Đối chiếu phụ đề với dữ liệu gốc. Xác nhận bản cuối 1080×1920, 30 fps, có tiếng và đúng thời lượng. Gửi MP4 và bảng nguồn. Nêu các thay đổi nội dung quan trọng và giới hạn còn lại. Chỉ đăng công khai khi có yêu cầu rõ ràng.

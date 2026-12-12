@@ -40,6 +40,8 @@ Dựng đúng bố cục và chuyển động của video Hanta AI. Dựng bằn
 
 Giữ giọng người nói, nhấn từ khóa bằng phụ đề trắng vàng và đưa từng thẻ thông tin lên theo lời thoại. Cảnh minh họa có thể phủ toàn màn hình hoặc nằm trong khung bo góc trên nền mờ. Hợp video review, giới thiệu dịch vụ và hướng dẫn. Dựng bằng Remotion.
 
+Mẫu 6 kèm **[10 hiệu ứng âm thanh stereo](skills/1-video-noi-truoc-ong-kinh/noi-6-the-vang/references/style.md#hiệu-ứng-âm-thanh)**. Tiếng gió, nước, ly chạm và âm báo được đặt theo mô tả cảnh và chữ trên màn hình. Có thể chỉnh âm lượng hoặc đặt từng tiếng theo giây. Các hiệu ứng chạy ngoại tuyến.
+
 [Xem hướng dẫn Mẫu 6](skills/1-video-noi-truoc-ong-kinh/noi-6-the-vang/SKILL.md) · [Xem kế hoạch dựng Topas Ecolodge](skills/1-video-noi-truoc-ong-kinh/noi-6-the-vang/references/example.json)
 
 ## 2. Video du lịch

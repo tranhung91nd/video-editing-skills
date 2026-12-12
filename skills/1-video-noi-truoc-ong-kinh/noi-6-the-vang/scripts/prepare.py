@@ -2,6 +2,7 @@
 from pathlib import Path
 import json,subprocess as sp,shutil,sys,wave
 import numpy as np
+from sfx import render_sfx
 
 root=Path(__file__).resolve().parents[1]
 job=Path(sys.argv[1]).resolve()
@@ -79,25 +80,14 @@ if p.get('bed',False):
             k=int(i*beat*sr)
             n=min(3000,len(bus)-k)
             bus[k:k+n]+=.008*rng.standard_normal(n)*np.exp(-np.arange(n)/510)
-for a,b,kind,_,items,*rest in p['layers']:
-    if kind=='cap':continue
-    if kind in ('board','grid'):
-        for j,row in enumerate(items):tone(a+row[0],550+j*112,.091,.21,160)
-    elif kind=='search':
-        for j in range(6):tone(a+.08*j,900+j*47,.034,.06)
-    else:
-        tone(a+.06,415,.08,.245,420)
-        if kind=='hero':tone(a+.145,830,.032,.33)
-for i,(a,b,_,_,mode,*rest) in enumerate(p['shots']):
-    prev=p['shots'][i-1] if i else None
-    if mode=='window' and not (prev and prev[4]=='window' and fr(prev[1])==fr(a)):
-        n=min(int(.32*sr),len(bus)-int(a*sr))
-        wind=np.convolve(rng.standard_normal(n),np.ones(32)/32,'same')
-        bus[int(a*sr):int(a*sr)+n]+=.12*wind*np.sin(np.linspace(0,np.pi,n))**2
+render_sfx(p,frames,stage/'sfx.wav')
 fade=min(sr,len(bus))
 bus[-fade:]*=np.linspace(1,0,fade)
 with wave.open(str(stage/'bed.wav'),'wb') as w:
     w.setparams((1,2,sr,0,'NONE',''))
     w.writeframes((bus.clip(-1,1)*32767).astype('<i2').tobytes())
-ff('-i',stage/'dry.wav','-i',stage/'bed.wav','-filter_complex','[0:a][1:a]amix=inputs=2:duration=first:normalize=0,volume=2dB,alimiter=limit=0.91:level=false:latency=1','-ar',sr,pub/'mix.wav')
+ff('-i',stage/'dry.wav','-i',stage/'bed.wav','-i',stage/'sfx.wav','-filter_complex',
+   '[0:a][1:a]amix=inputs=2:duration=first:normalize=0,pan=stereo|c0=c0|c1=c0[base];'
+   '[base][2:a]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89:level=false:latency=1',
+   '-ar',sr,pub/'mix.wav')
 print('Reel',frames,'frames,',dur,'seconds')
